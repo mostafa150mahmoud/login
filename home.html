@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r</title>
+    <link rel="stylesheet" href="fontawesome-free-7.0.1-web/">
+   <link rel="stylesheet" href="bootstrap.min.css">
+     <link rel="stylesheet" href="b.css">
+   </head>
+   <body>
+    <h1 id="well" class="text-danger d-flex ">Welcome</h1>
+    <button id="logoutBtn" class=" btn btn-sum">Log out</button>
+    <script>
+      var currentUser = 
+      JSON.parse(localStorage.getItem("currentUser"));
+      if(!currentUser){
+        window.location.href ="home.html";
+      }
+      else{
+        document.getElementById("well").textContent = "welcome,"+ (currentUser.name || currentUser.email)
+      }
+      document.getElementById("logoutBtn").onclick = function(){
+        localStorage.removeItem("currentUser");
+        window.location.href = "index.html"
+      };
+    </script>
+   </body>
+   </html>
